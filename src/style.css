@@ -1,0 +1,89 @@
+/* Khand draws Nepali digits in English shapes, so the digits come from Mukta. */
+@font-face { font-family: Digits; font-weight: 700; font-display: swap; src: url('@fontsource/mukta/files/mukta-devanagari-800-normal.woff2') format('woff2'); unicode-range: U+0966-096F; }
+:root {
+  --ink: #17120d;
+  --bone: #efe7d6;
+  --dim: #bcb09a;
+  --brick: #b23a26;
+  --gold: #e8a33a;
+  font: 500 18px/1.5 Mukta, system-ui, sans-serif;
+  color: var(--bone);
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: var(--ink); overscroll-behavior: none; }
+body { user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action: manipulation; }
+button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* In play: a score plate, two small buttons, one line of result. */
+.hud, .tools { position: fixed; top: max(16px, env(safe-area-inset-top)); }
+.hud { left: max(16px, env(safe-area-inset-left)); display: flex; align-items: center; gap: 14px; padding: 8px 18px 6px; border-radius: 6px; background: rgba(23, 18, 13, .78); pointer-events: none; }
+#score { min-width: 1.1ch; font: 700 52px/1 Digits, Khand; padding-top: 6px; text-align: center; }
+#wickets { display: flex; gap: 4px; margin-bottom: 3px; }
+#wickets i { width: 20px; height: 8px; border-radius: 2px; background: #b9553c; }
+#wickets i.gone { background: rgba(239, 231, 214, .22); }
+#overs { display: block; font-size: 17px; line-height: 1.3; color: var(--dim); white-space: nowrap; }
+#overs.double { color: var(--gold); }
+.tools { right: max(16px, env(safe-area-inset-right)); z-index: 2; display: flex; gap: 8px; }
+.tools button { width: 46px; height: 46px; border-radius: 6px; background: rgba(23, 18, 13, .78); display: grid; place-items: center; }
+.tools svg { width: 22px; fill: currentColor; }
+.waves, .cross { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.cross, [aria-pressed="true"] .waves { display: none; }
+[aria-pressed="true"] .cross { display: block; }
+
+#call { position: fixed; top: 14%; left: 0; right: 0; text-align: center; pointer-events: none; opacity: 0; text-shadow: 0 2px 10px rgba(23, 18, 13, .75), 0 0 3px rgba(23, 18, 13, .8); }
+#call b { display: block; font: 700 clamp(46px, 9vmin, 78px)/1.15 Digits, Khand; }
+#call span { font-size: 20px; }
+#call.good b { color: #ffc561; }
+#call.bad b { color: #ff9a80; }
+#call.on { animation: call 1.3s linear both; }
+#hint { position: fixed; left: 50%; top: max(20px, env(safe-area-inset-top)); translate: -50% 0; width: max-content; max-width: 90vw; padding: 8px 18px 5px; border-radius: 6px; background: rgba(23, 18, 13, .78); text-align: center; pointer-events: none; opacity: 0; transition: opacity .2s; }
+#hint.on { opacity: 1; }
+body:not([data-screen="play"]) :is(.hud, #pause, #call, #hint) { display: none; }
+
+/* Menus: words on the left, the lane on the right. */
+.screen { position: fixed; inset: 0; display: flex; align-items: center; visibility: hidden; opacity: 0; transition: opacity .2s; background: linear-gradient(90deg, rgba(23, 18, 13, .92), rgba(23, 18, 13, .7) 26rem, transparent 46rem); }
+[data-screen="home"] #home, [data-screen="paused"] #paused, [data-screen="over"] #over { visibility: visible; opacity: 1; }
+.menu { width: min(31rem, 100%); max-height: 100%; overflow-y: auto; padding: 20px 24px 20px max(clamp(24px, 6vw, 88px), env(safe-area-inset-left)); }
+h1 { font: 700 clamp(76px, 10vw, 118px)/.86 Digits, Khand; padding-top: 14px; }
+h1 b { display: block; color: #e2583c; }
+h2 { font: 700 64px/1.1 Digits, Khand; margin-bottom: 14px; }
+.line { max-width: 23rem; margin: 14px 0 22px; font-size: 21px; line-height: 1.45; text-wrap: pretty; }
+.main { display: block; min-width: 13rem; padding: 14px 30px 8px; border-radius: 6px; background: var(--brick); font: 700 34px/1.15 Digits, Khand; box-shadow: inset 0 1px 0 rgba(255, 220, 190, .35), 0 3px 0 #6b1f13; }
+.main:hover { background: #c4432d; }
+.main:active { transform: translateY(3px); box-shadow: none; }
+.plain { display: block; margin-top: 18px; padding: 4px 0; background: none; color: var(--dim); text-decoration: underline; text-decoration-color: rgba(188, 176, 154, .4); text-underline-offset: 5px; }
+.plain:hover { color: var(--bone); }
+dl { margin: 28px 0 0; max-width: 19rem; font-size: 17px; }
+dl div { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0 4px; border-top: 1px solid rgba(239, 231, 214, .16); }
+dt { color: var(--dim); }
+kbd { padding: 1px 9px; border-radius: 4px; background: var(--bone); color: var(--ink); font: 600 15px/1.5 Digits, Khand; }
+.keys kbd { font-family: system-ui, sans-serif; }
+@media (pointer: coarse) { .keys { display: none !important; } }
+#best { margin-top: 14px; color: var(--gold); min-height: 1.5em; }
+#final { display: block; font: 700 clamp(120px, 20vmin, 190px)/.9 Digits, Khand; padding-top: 22px; }
+#over .line { margin: 0; }
+#facts { margin-bottom: 22px; color: var(--dim); }
+
+@media (max-width: 700px) and (orientation: portrait) {
+  .screen { align-items: flex-end; background: linear-gradient(0deg, rgba(23, 18, 13, .95) 0 40%, rgba(23, 18, 13, .7) 58%, transparent 76%); }
+  .menu { padding: 0 24px max(26px, env(safe-area-inset-bottom)); }
+  h1 { font-size: 74px; }
+  .line { font-size: 19px; margin: 8px 0 16px; }
+  .main { width: 100%; }
+  dl { max-width: none; margin-top: 20px; }
+  dl div { padding: 4px 0 2px; }
+  #hint { top: calc(max(16px, env(safe-area-inset-top)) + 88px); }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  h1 { font-size: 58px; padding-top: 6px; }
+  .line { font-size: 17px; margin: 6px 0 10px; }
+  .main { font-size: 26px; padding: 9px 24px 5px; }
+  dl { display: none; }
+  #final { font-size: 88px; padding-top: 12px; }
+  #facts { margin-bottom: 10px; }
+  .plain { margin-top: 10px; }
+  #score { font-size: 38px; }
+}
+@keyframes call { 0% { opacity: 0; } 8%, 80% { opacity: 1; } 100% { opacity: 0; } }

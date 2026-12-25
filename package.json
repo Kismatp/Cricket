@@ -1,0 +1,23 @@
+{
+  "name": "gully-cricket",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test \"tests/*.test.js\"",
+    "balance": "node tests/balance.js",
+    "matches": "node tests/matches.js",
+    "aim": "node tests/aim.js"
+  },
+  "dependencies": {
+    "@fontsource/khand": "^5.3.1",
+    "@fontsource/mukta": "^5.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  }
+}

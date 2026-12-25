@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ne">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#17120d" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="गल्ली क्रिकेट: काठमाडौँको गल्लीमा एक ट्यापको क्रिकेट। One-tap cricket in a Kathmandu alley." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏏</text></svg>" />
+    <title>गल्ली क्रिकेट | Gully Cricket</title>
+  </head>
+  <body data-screen="home">
+    <canvas id="stage" aria-label="Cricket in a Kathmandu alley"></canvas>
+
+    <div class="hud">
+      <strong id="score" aria-live="polite">०</strong>
+      <div>
+        <span id="wickets" role="img"></span>
+        <span id="overs"></span>
+      </div>
+    </div>
+    <div class="tools">
+      <button id="mute" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" /><path class="waves" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" /><path class="cross" d="M16.5 9.5l5 5M21.5 9.5l-5 5" /></svg>
+      </button>
+      <button id="pause" aria-label="रोक">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z" /></svg>
+      </button>
+    </div>
+    <div id="call" role="status"><b></b><span></span></div>
+    <p id="hint"></p>
+
+    <section id="home" class="screen">
+      <div class="menu">
+        <h1>गल्ली <b>क्रिकेट</b></h1>
+        <p class="line">बल ब्याटमा आइपुग्दा, जता हान्ने त्यतै ट्याप गर।</p>
+        <button id="play" class="main">खेलौँ</button>
+        <dl>
+          <div class="keys"><dt><kbd>←</kbd> <kbd>→</kbd> वा माउस</dt><dd>दिशा रोज</dd></div>
+          <div class="keys"><dt><kbd>Space</kbd> वा क्लिक</dt><dd>ब्याट चलाऊ</dd></div>
+          <div><dt>छत</dt><dd>६ रन</dd></div>
+          <div><dt>कालो ट्याङ्की</dt><dd>१० रन</dd></div>
+          <div><dt>सिसाको झ्याल</dt><dd>आउट!</dd></div>
+        </dl>
+        <p id="best"></p>
+      </div>
+    </section>
+    <section id="paused" class="screen">
+      <div class="menu">
+        <h2>एकछिन है</h2>
+        <button id="resume" class="main">ल, खेलौँ</button>
+        <button id="quit" class="plain">घर जाऔँ</button>
+      </div>
+    </section>
+    <section id="over" class="screen">
+      <div class="menu">
+        <p id="ending" class="line"></p>
+        <strong id="final">०</strong>
+        <p id="facts"></p>
+        <button id="again" class="main">फेरि खेलौँ</button>
+        <button id="share" class="plain">साथीलाई पठाऊ</button>
+      </div>
+    </section>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
